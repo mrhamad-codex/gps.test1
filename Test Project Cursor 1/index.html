@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPS Cargo Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="title-wrap">
+      <h1><span>GPS</span> Global Parcel Services</h1>
+      <h2>Offline Cargo Management System</h2>
+    </header>
+
+    <section class="panel">
+      <h3>Admin Access Required</h3>
+      <form id="admin-form" class="admin-row">
+        <input type="password" id="admin-password" placeholder="Enter Master Password" />
+        <button type="submit">Unlock Dashboard</button>
+        <button type="button" id="lock-dashboard-btn">Lock Dashboard</button>
+      </form>
+      <p id="admin-message" class="hint"></p>
+    </section>
+
+    <section class="panel">
+      <h3>Upload Previous Excel (to continue ID)</h3>
+      <div class="upload-row">
+        <input type="file" id="upload-file" accept=".xlsx,.xls,.csv" />
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>New Booking</h3>
+      <form id="booking-form">
+        <div class="booking-grid">
+          <div class="field-item always-visible">
+            <input type="text" id="shipment-id" placeholder="Shipment ID (Auto)" readonly />
+          </div>
+          <div class="field-item always-visible">
+            <input type="date" id="date" required />
+          </div>
+          <div class="field-item step-item" data-step="client">
+            <input type="text" id="client" placeholder="Client Name" required />
+          </div>
+          <div class="field-item step-item" data-step="origin">
+            <input type="text" id="origin" placeholder="Origin" required />
+          </div>
+          <div class="field-item step-item" data-step="destination">
+            <input type="text" id="destination" placeholder="Destination" required />
+          </div>
+          <div class="field-item step-item" data-step="cargo">
+            <input type="text" id="cargo" placeholder="Cargo Type" required />
+          </div>
+          <div class="field-item step-item" data-step="weight">
+            <input type="number" id="weight" min="1" placeholder="Weight (kg)" required />
+          </div>
+          <div class="field-item step-item" data-step="rate">
+            <input type="number" id="rate" min="1" placeholder="Rate per kg" required />
+          </div>
+          <div class="field-item step-item" data-step="payment">
+            <select id="payment" required>
+              <option value="">Payment</option>
+              <option>Paid</option>
+              <option>Unpaid</option>
+            </select>
+          </div>
+          <div class="field-item step-item" data-step="status">
+            <select id="status" required>
+              <option value="">Status</option>
+              <option>Ready</option>
+              <option>In Transit</option>
+              <option>Delivered</option>
+            </select>
+          </div>
+          <div class="field-item step-item" data-step="operational-cost">
+            <input type="number" id="operational-cost" min="0" placeholder="Operational Cost" required />
+          </div>
+          <div class="field-item step-item add-wrap" data-step="add-button">
+            <button type="submit" class="add-btn">Add Booking</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h3>Shipment Tracking</h3>
+      <div class="tracking-search-row">
+        <input type="search" id="tracking-query" placeholder="Search by phone number, client name, or shipment ID" />
+      </div>
+      <div class="table-wrap tracking-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Shipment ID</th>
+              <th>Date</th>
+              <th>Client Name</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Cargo Type</th>
+              <th>Payment Status</th>
+              <th>Delivery Status</th>
+              <th>Weight</th>
+              <th>Total</th>
+              <th>Profit</th>
+            </tr>
+          </thead>
+          <tbody id="tracking-rows">
+            <tr><td colspan="11">Enter a value to track shipment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="button" id="tracking-confirm-btn">Confirm</button>
+      <p id="tracking-message" class="hint"></p>
+    </section>
+
+    <section class="panel">
+      <h3>Bookings List</h3>
+      <input type="search" id="search" placeholder="search..." />
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Name</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th>Weight</th>
+              <th>Total</th>
+              <th>Profit</th>
+              <th>PDF</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="booking-rows"></tbody>
+        </table>
+      </div>
+      <p id="booking-message" class="hint"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

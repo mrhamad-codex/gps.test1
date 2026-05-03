@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Bookings Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="title-wrap">
+      <h1><span>GPS</span> Global Parcel Services</h1>
+      <h2>All Bookings Dashboard</h2>
+    </header>
+
+    <section class="panel">
+      <div class="admin-row">
+        <button type="button" id="back-btn">Back To Main Page</button>
+        <button type="button" id="lock-now-btn">Lock Dashboard</button>
+      </div>
+      <p id="dashboard-message" class="hint"></p>
+    </section>
+
+    <section class="panel">
+      <h3>All Bookings</h3>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p>Total Shipments</p>
+          <h4 id="stat-shipments">0</h4>
+        </article>
+        <article class="stat-card">
+          <p>Total Revenue</p>
+          <h4 id="stat-revenue">0</h4>
+        </article>
+        <article class="stat-card">
+          <p>Total Profit</p>
+          <h4 id="stat-profit">0</h4>
+        </article>
+        <article class="stat-card">
+          <p>Pending Amount (incl. Op Cost)</p>
+          <h4 id="stat-pending">0</h4>
+        </article>
+      </div>
+      <div class="split-grid">
+        <div class="mini-panel">
+          <h5>Delivery Status</h5>
+          <div id="status-breakdown" class="breakdown-list"></div>
+        </div>
+        <div class="mini-panel">
+          <h5>Payment Status</h5>
+          <div id="payment-breakdown" class="breakdown-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Revenue vs Profit vs Pending</h3>
+      <div class="mini-panel">
+        <canvas id="finance-chart" height="130"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
